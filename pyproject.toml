@@ -1,0 +1,17 @@
+[project]
+name = "jobbradarn"
+version = "0.1.0"
+description = "Analys av svenska jobbannonser med RAG"
+readme = "README.md"
+authors = [
+    { name = "Jeyla Najafova", email = "jeyla.najafova7@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+jobbradarn = "jobbradarn:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"

@@ -1,0 +1,18 @@
+#Virtuel miljö
+.venv/
+
+#Pythons cachfiler
+__pycache__/
+*.pyc
+
+
+#Hemligheter som t.ex API-nycklar
+.env
+
+#Cache från verktyg
+.ruff_cache/
+.pytest_cache/
+
+#Byggda paket
+dist/
+ANTECKNINGAR.md
