@@ -16,3 +16,6 @@ __pycache__/
 #Byggda paket
 dist/
 ANTECKNINGAR.md
+
+
+data/

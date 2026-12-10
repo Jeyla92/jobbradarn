@@ -1,12 +1,22 @@
-import httpx
+﻿import sys
 
-URL = "https://jobsearch.api.jobtechdev.se/search"
+from jobbradarn.api import fetch_ads
+
+from jobbradarn.storage import save_ads
 
 def main() -> None:
-    response = httpx.get(URL, params={"q": "python", "limit": 5})
-    data = response.json()
+    if len(sys.argv) > 1:
+        query = sys.argv[1]
+    else:
+        query = "python"
 
-    print("Antal annonser:", data["total"]["value"])
+    data = fetch_ads(query, limit=5)
+
+    print(f"Antal annonser för '{query}':", data["total"]["value"])
 
     for ad in data["hits"]:
         print(ad["headline"], "-", ad["employer"]["name"])
+
+
+    path = save_ads(data["hits"], query)
+    print(f"Sparade {len(data['hits'])} annonser i {path}")
