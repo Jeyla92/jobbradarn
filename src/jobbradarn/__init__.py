@@ -1,8 +1,9 @@
-﻿import sys
+import sys
 
-from jobbradarn.api import fetch_ads
+from jobbradarn.api import fetch_all_ads
+from jobbradarn.parse import simplify_ad
+from jobbradarn.storage import connect, count_ads, save_ads
 
-from jobbradarn.storage import save_ads
 
 def main() -> None:
     if len(sys.argv) > 1:
@@ -10,13 +11,19 @@ def main() -> None:
     else:
         query = "python"
 
-    data = fetch_ads(query, limit=5)
+    print(f"Hämtar annonser för '{query}'...")
+    raw_ads = fetch_all_ads(query)
 
-    print(f"Antal annonser för '{query}':", data["total"]["value"])
+    ads = []
+    for ad in raw_ads:
+        ads.append(simplify_ad(ad))
 
-    for ad in data["hits"]:
-        print(ad["headline"], "-", ad["employer"]["name"])
+    print(f"Hämtade {len(ads)} annonser. De fem första:")
 
+    for ad in ads[:5]:
+        print(ad["headline"], "-", ad["employer"], "-", ad["municipality"])
 
-    path = save_ads(data["hits"], query)
-    print(f"Sparade {len(data['hits'])} annonser i {path}")
+    conn = connect()
+    save_ads(conn, ads)
+    print(f"Databasen innehåller nu {count_ads(conn)} annonser.")
+    conn.close()
