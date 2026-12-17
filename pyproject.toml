@@ -11,6 +11,7 @@ dependencies = [
     "fastembed>=0.10.0",
     "httpx>=0.28.1",
     "numpy>=2.5.5",
+    "streamlit>=1.68.0",
 ]
 
 [project.scripts]
@@ -18,6 +19,7 @@ jobbradarn = "jobbradarn:main"
 jobbradarn-stats = "jobbradarn.analysis:main"
 jobbradarn-search = "jobbradarn.search:main"
 jobbradarn-match = "jobbradarn.match:main"
+jobbradarn-eval = "jobbradarn.evaluate:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
