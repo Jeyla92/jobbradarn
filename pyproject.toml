@@ -4,8 +4,7 @@ version = "0.1.0"
 description = "Analyse Swedish job ads and match CVs with RAG"
 readme = "README.md"
 authors = [
-    { name = "Jeyla Najafova", email = "jeyla.najafova7@gmail.com" }
-]
+    { name = "Jeyla Najafova" }]
 requires-python = ">=3.13"
 dependencies = [
     "fastembed>=0.10.0",
