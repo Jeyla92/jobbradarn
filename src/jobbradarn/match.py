@@ -20,16 +20,28 @@ def cv_vector(model: TextEmbedding, cv_text: str) -> np.ndarray:
     return embed(model, pieces).mean(axis=0)
 
 
-def build_prompt(cv_text: str, ad: dict, excerpts: list[str]) -> str:
+def build_prompt(
+    cv_text: str, ad: dict, excerpts: list[str], missing: list[str]
+) -> str:
     excerpt_text = "\n\n".join(excerpts)
-    return f"""Du är en erfaren karriärcoach. Nedan finns ett CV och utdrag ur en
-jobbannons. Svara på svenska, kort och konkret, i tre delar:
+    missing_text = ", ".join(missing) or "inga"
+    return f"""Du är en erfaren karriärcoach. Du får ett CV och utdrag ur en
+jobbannons. Skriv direkt till personen med "du". Gissa aldrig personens kön.
 
-1. Varför passar CV:t för jobbet? (2-3 punkter)
-2. Vilka krav i annonsen saknas eller syns inte i CV:t? (2-3 punkter)
+Svara på svenska, kort och konkret, i tre delar:
+
+1. Varför passar du för jobbet? (2-3 punkter, med stöd i CV:t)
+2. Vad efterfrågar annonsen som inte syns i ditt CV? (2-3 punkter)
 3. Ett konkret tips inför ansökan.
 
-Använd bara information som står i CV:t och annonsen. Hitta inte på något.
+Regler:
+- Läs CV:t noga. Skriv bara att något saknas om det verkligen inte står i CV:t.
+- Föreslå aldrig att personen ska lyfta fram kunskaper som inte står i CV:t.
+  Om något saknas, föreslå i stället hur personen kan lära sig det.
+- Använd bara information från CV:t och annonsen. Hitta inte på något.
+
+En automatisk kontroll har hittat att dessa kompetenser nämns i annonsen
+men inte i CV:t: {missing_text}
 
 CV:
 {cv_text}
@@ -78,7 +90,7 @@ def main() -> None:
         excerpts = best_chunks_for_ad(query_vector, chunks, vectors, ad["id"])
         print("\nAI-coachen funderar (det kan ta en minut)...\n")
         try:
-            print(ask(build_prompt(cv_text, ad, excerpts)))
+            print(ask(build_prompt(cv_text, ad, excerpts, missing)))
         except httpx.ConnectError:
             print("Kunde inte nå Ollama. Kontrollera att Ollama är igång")
             print("(lamaikonen nere till höger) och försök igen.")

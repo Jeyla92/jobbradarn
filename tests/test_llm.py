@@ -24,3 +24,4 @@ def test_ask_returns_the_answer_text(monkeypatch):
     assert answer == "Hej från låtsas-AI"
     assert sent["json"]["messages"][0]["content"] == "Vad är RAG?"
     assert sent["json"]["model"] == llm.MODEL
+    assert sent["json"]["options"]["temperature"] == 0

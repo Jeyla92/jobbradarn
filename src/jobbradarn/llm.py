@@ -11,6 +11,7 @@ def ask(prompt: str) -> str:
             "model": MODEL,
             "messages": [{"role": "user", "content": prompt}],
             "stream": False,
+            "options": {"temperature": 0},
         },
         timeout=300,
     )
